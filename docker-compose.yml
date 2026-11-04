@@ -1,0 +1,22 @@
+services:
+  app:
+    image: xct258/openlist:latest
+    container_name: openlist
+    # 默认 host 网络：OpenList 默认端口 5244，直接访问宿主机 5244
+    # 想用桥接网络就注释掉这行，再打开下面的 ports
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      # 运行期每天 04:00 检查一次，发现新版本立即重启服务
+      UPDATE_INTERVAL_DAYS: 1
+      # 数据目录（默认 /data/openlist，可覆盖）
+      # OPENLIST_DATA: /data/openlist
+      # 首次启动自动创建管理员（不设则访问 5244 走 Web 安装向导）
+      # OPENLIST_ADMIN_PASSWORD: 换成你的密码
+      # 日志文件目录（log.sh 写入，跟着数据卷走）
+      LOG_BASE_DIR: /data/logs
+    # host 网络下 ports 不生效
+    # ports:
+    #   - "5244:5244"
+    volumes:
+      - ./data:/data
