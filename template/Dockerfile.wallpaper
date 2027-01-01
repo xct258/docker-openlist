@@ -25,7 +25,15 @@ COPY custom/wallpaper/LoginBg.tsx /src/frontend/src/pages/login/LoginBg.tsx
 
 WORKDIR /src/frontend
 RUN npm install -g pnpm@11.28.11 \
-    && pnpm install --frozen-lockfile \
+    && pnpm install --frozen-lockfile
+
+# 上游源码仓库只包含英文，其他语言在 release 的 i18n.tar.gz 中
+RUN curl -fsSL --retry 3 --retry-delay 5 \
+        -o /tmp/i18n.tar.gz \
+        "https://github.com/OpenListTeam/OpenList-Frontend/releases/download/${FRONTEND_TAG}/i18n.tar.gz" \
+    && tar -xzf /tmp/i18n.tar.gz -C src/lang \
+    && rm -f /tmp/i18n.tar.gz \
+    && node ./scripts/i18n.mjs \
     && pnpm build
 
 # ------------------------------------------------------------
