@@ -433,3 +433,12 @@ start_service() {
 - 构建时 `wget` 报证书/SSL 错误（exit 5）：基础镜像缺 `ca-certificates`，Dockerfile 已固定一起安装；换了自定义基础镜像仍报错时，检查该镜像的 `/etc/ssl/certs/ca-certificates.crt`
 - 下载失败会打印 `[fetch] 下载失败（exit N）：URL`，`exit 8` 是 404（路径或仓库名不对），`exit 5` 是证书问题，`exit 4` 是网络不通
 - Actions 构建多架构时会自动安装 QEMU，无需本地处理
+
+## 自定义壁纸加载版
+
+分支 `custom-wallpaper-v4.2.10` 提供从源码编译的自定义镜像：
+
+- 镜像：`xct258/openlist:wallpaper-v4.2.10`（linux/amd64）
+- 基于 OpenList v4.2.10 + OpenList-Frontend v4.2.10 源码编译
+- 访问时等待壁纸服务 `https://random-image.xct258.top/` 加载完成后再挂载应用，并复用为页面背景
+- 详见 `custom/wallpaper/README.md`，构建见 `.github/workflows/build-wallpaper.yml`

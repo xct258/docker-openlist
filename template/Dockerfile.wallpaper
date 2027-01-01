@@ -1,0 +1,99 @@
+# syntax=docker/dockerfile:1
+# ============================================================
+# OpenList 自定义壁纸加载版镜像
+#   - 从 OpenList v4.2.10 源码编译（前端 + 后端）
+#   - 前端覆盖 custom/wallpaper/ 下的壁纸加载/背景文件
+#   - 运行期脚本沿用仓库模板，但不包含 update.sh，避免自动更新覆盖自定义二进制
+# ============================================================
+
+# ------------------------------------------------------------
+# 1. 前端构建（SolidJS）
+# ------------------------------------------------------------
+FROM node:24-bookworm AS frontend-builder
+
+ARG FRONTEND_TAG=v4.2.10
+ARG WALLPAPER_URL=https://random-image.xct258.top/
+ENV VITE_WALLPAPER_URL=${WALLPAPER_URL}
+
+RUN git clone --depth 1 --branch "${FRONTEND_TAG}" \
+        https://github.com/OpenListTeam/OpenList-Frontend.git /src/frontend
+
+COPY custom/wallpaper/WallpaperSplash.tsx custom/wallpaper/WallpaperSplash.css /src/frontend/src/app/
+COPY custom/wallpaper/index.tsx /src/frontend/src/app/index.tsx
+COPY custom/wallpaper/Readme.tsx /src/frontend/src/pages/home/Readme.tsx
+COPY custom/wallpaper/LoginBg.tsx /src/frontend/src/pages/login/LoginBg.tsx
+
+WORKDIR /src/frontend
+RUN npm install -g pnpm@11.28.11 \
+    && pnpm install --frozen-lockfile \
+    && pnpm build
+
+# ------------------------------------------------------------
+# 2. 后端构建（Go，交叉编译目标架构）
+# ------------------------------------------------------------
+FROM golang:1.27.4-bookworm AS backend-builder
+
+ARG BACKEND_TAG=v4.2.10
+ARG TARGETOS=linux
+ARG TARGETARCH=amd64
+
+RUN git clone --depth 1 --branch "${BACKEND_TAG}" \
+        https://github.com/OpenListTeam/OpenList.git /src/backend
+
+COPY --from=frontend-builder /src/frontend/dist/ /src/backend/public/dist/
+
+WORKDIR /src/backend
+RUN go mod download \
+    && CGO_ENABLED=0 GOOS="${TARGETOS}" GOARCH="${TARGETARCH}" \
+        go build -trimpath -tags=jsoniter \
+        -ldflags="-w -s \
+            -X 'github.com/OpenListTeam/OpenList/v4/internal/conf.BuiltAt=$(date -u '+%Y-%m-%d %H:%M:%S +0000')' \
+            -X 'github.com/OpenListTeam/OpenList/v4/internal/conf.GitAuthor=Custom Build' \
+            -X 'github.com/OpenListTeam/OpenList/v4/internal/conf.GitCommit=custom-wallpaper' \
+            -X 'github.com/OpenListTeam/OpenList/v4/internal/conf.Version=v4.2.10-wallpaper' \
+            -X 'github.com/OpenListTeam/OpenList/v4/internal/conf.WebVersion=v4.2.10'" \
+        -o /out/openlist .
+
+# ------------------------------------------------------------
+# 3. 运行镜像（复用现有启动脚本模板）
+# ------------------------------------------------------------
+FROM xct258/debian-cn:latest
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+ARG REPO_URL
+ARG TARGETARCH
+
+RUN set -eux; \
+    if ! command -v wget >/dev/null 2>&1 || [ ! -e /etc/ssl/certs/ca-certificates.crt ]; then \
+        apt-get update; \
+        apt-get install -y --no-install-recommends wget ca-certificates; \
+        rm -rf /var/lib/apt/lists/*; \
+    fi; \
+    fetch() { \
+        wget -nv --tries=3 --waitretry=5 --timeout=30 -O "$2" "$1" || { \
+            echo "[fetch] 下载失败（exit $?）：$1" >&2; \
+            exit 1; \
+        }; \
+    }; \
+    fetch "${REPO_URL}/install/app.conf" /tmp/app.conf; \
+    sed -i 's/^INSTALL_CUSTOM=.*/INSTALL_CUSTOM=false/' /tmp/app.conf; \
+    mkdir -p /opt/startup; \
+    for f in prepare.sh once.sh main.sh; do \
+        fetch "${REPO_URL}/startup/${f}" "/opt/startup/${f}"; \
+    done; \
+    log_url=$(sed -n 's/^LOG_LIB_URL=//p' /tmp/app.conf | head -1 | tr -d '"'); \
+    if [ -n "$log_url" ]; then \
+        fetch "$log_url" /opt/startup/log.sh; \
+    fi; \
+    fetch "${REPO_URL}/install/install.sh" /tmp/install.sh; \
+    chmod +x /tmp/install.sh; \
+    /tmp/install.sh; \
+    rm -f /tmp/install.sh /tmp/app.conf; \
+    fetch "${REPO_URL}/template/start.sh" /opt/start.sh; \
+    chmod +x /opt/start.sh
+
+COPY --from=backend-builder /out/openlist /usr/local/bin/openlist
+RUN chmod 755 /usr/local/bin/openlist && openlist version
+
+ENTRYPOINT ["/opt/start.sh"]

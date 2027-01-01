@@ -1,0 +1,142 @@
+.ol-wallpaper-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  overflow: hidden;
+  background-color: #0b1120;
+  background-image: radial-gradient(circle at 50% 35%, #1e293b 0%, #0b1120 72%);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 1;
+  transition: opacity 0.45s ease;
+}
+
+.ol-wallpaper-splash.loaded {
+  background-image: var(--ol-wallpaper-image);
+}
+
+.ol-wallpaper-splash.leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ol-wallpaper-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(30, 41, 59, 0.86) 0%,
+    rgba(11, 17, 32, 0.97) 72%
+  );
+  color: #e2e8f0;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  user-select: none;
+}
+
+.ol-wallpaper-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(255, 255, 255, 0.16);
+  border-top-color: var(--ol-wallpaper-theme-color, #818cf8);
+  border-radius: 50%;
+  animation: ol-wallpaper-spin 0.85s linear infinite;
+}
+
+.ol-wallpaper-text {
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  color: #cbd5e1;
+}
+
+@keyframes ol-wallpaper-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ------------------------------------------------------------------
+ * 壁纸作为全局页面背景：仅在壁纸加载完成后生效
+ * ------------------------------------------------------------------ */
+html.ol-wallpaper-active body {
+  --ol-wallpaper-overlay: rgba(255, 255, 255, 0.22);
+  background-color: #0b1120 !important;
+  background-image:
+    linear-gradient(var(--ol-wallpaper-overlay), var(--ol-wallpaper-overlay)),
+    var(--ol-wallpaper-image) !important;
+  background-position: center, center !important;
+  background-size: cover, cover !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-attachment: fixed, fixed !important;
+}
+
+html.ol-wallpaper-active body.hope-ui-dark {
+  --ol-wallpaper-overlay: rgba(8, 10, 16, 0.42);
+}
+
+/* 顶栏、面包屑导航使用半透明毛玻璃，既保留壁纸也能保证可读性 */
+html.ol-wallpaper-active .header,
+html.ol-wallpaper-active .nav {
+  background-color: rgba(247, 248, 250, 0.72) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+html.ol-wallpaper-active body.hope-ui-dark .header,
+html.ol-wallpaper-active body.hope-ui-dark .nav {
+  background-color: rgba(20, 22, 28, 0.66) !important;
+}
+
+html.ol-wallpaper-active .nav::after {
+  background-color: transparent !important;
+}
+
+/* 文件列表、README 卡片轻微透明 + 毛玻璃，透出壁纸且不牺牲阅读 */
+html.ol-wallpaper-active .obj-box,
+html.ol-wallpaper-active .readme-card {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html.ol-wallpaper-active body.hope-ui-dark .obj-box,
+html.ol-wallpaper-active body.hope-ui-dark .readme-card {
+  background-color: rgba(28, 30, 36, 0.78) !important;
+}
+
+/* 登录页原本的整屏纯色装饰层改为透明，露出壁纸 */
+html.ol-wallpaper-active .login-bg {
+  background-color: transparent !important;
+}
+
+/* 页脚文字使用壁纸服务给出的可读文字色，并加轻微阴影 */
+html.ol-wallpaper-active .footer {
+  color: var(--ol-wallpaper-text-color, inherit);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+html.ol-wallpaper-active .footer a {
+  color: inherit !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ol-wallpaper-splash {
+    transition: none;
+  }
+
+  .ol-wallpaper-spinner {
+    animation-duration: 2s;
+  }
+}
