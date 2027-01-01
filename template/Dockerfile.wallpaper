@@ -20,6 +20,8 @@ RUN git clone --depth 1 --branch "${FRONTEND_TAG}" \
 
 COPY custom/wallpaper/WallpaperSplash.tsx custom/wallpaper/WallpaperSplash.css /src/frontend/src/app/
 COPY custom/wallpaper/index.tsx /src/frontend/src/app/index.tsx
+COPY custom/wallpaper/i18n.ts /src/frontend/src/app/i18n.ts
+COPY custom/wallpaper/SwitchLanguage.tsx /src/frontend/src/components/SwitchLanguage.tsx
 COPY custom/wallpaper/Readme.tsx /src/frontend/src/pages/home/Readme.tsx
 COPY custom/wallpaper/LoginBg.tsx /src/frontend/src/pages/login/LoginBg.tsx
 
