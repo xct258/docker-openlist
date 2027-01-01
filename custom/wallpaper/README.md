@@ -1,6 +1,8 @@
 # OpenList 自定义壁纸加载版
 
 基于 OpenList v4.2.10 前后端源码编译，前端增加了访问前等待壁纸加载的逻辑。
+- 构建时自动下载官方 `i18n.tar.gz` 并执行 `scripts/i18n.mjs`，保留完整多语言支持。
+- 修正语言默认值匹配，并对旧版构建误写入的 `localStorage.lang=en` 做一次迁移。
 
 ## 行为
 
@@ -24,7 +26,7 @@
 `Build Custom Wallpaper Image`，产物：
 
 ```text
-xct258/openlist:wallpaper-v4.2.10
+xct258/openlist:wallpaper-v4.2.10-r2
 ```
 
 ## NAS 部署注意
