@@ -27,7 +27,7 @@
 `Build Custom Wallpaper Image`，产物：
 
 ```text
-xct258/openlist:wallpaper-v4.2.10-r3
+xct258/openlist:wallpaper-v4.2.10-r4
 ```
 
 ## NAS 部署注意
