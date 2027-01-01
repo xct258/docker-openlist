@@ -13,6 +13,7 @@
   - `X-Image-Id` 记录到 `localStorage`，下次请求通过 `?exclude=` 避免连续返回同一张；
   - 主题色 / 文字色写入 CSS 变量供加载页与页脚使用。
 - 顶栏、面包屑、文件卡片、README 卡片使用半透明毛玻璃，登录页装饰底色透出壁纸。
+- 密码输入页（NeedPassword）隐藏右下角悬浮工具栏按钮。
 
 ## 壁纸地址
 
@@ -26,7 +27,7 @@
 `Build Custom Wallpaper Image`，产物：
 
 ```text
-xct258/openlist:wallpaper-v4.2.10-r2
+xct258/openlist:wallpaper-v4.2.10-r3
 ```
 
 ## NAS 部署注意
