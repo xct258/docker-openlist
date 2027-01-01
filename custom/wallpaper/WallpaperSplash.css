@@ -121,10 +121,23 @@ html.ol-wallpaper-active .login-bg {
   background-color: transparent !important;
 }
 
-/* 页脚文字使用壁纸服务给出的可读文字色，并加轻微阴影 */
+/* 页脚使用随明暗模式变化的高对比毛玻璃胶囊，避免壁纸颜色导致文字看不清 */
 html.ol-wallpaper-active .footer {
-  color: var(--ol-wallpaper-text-color, inherit);
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  width: fit-content !important;
+  max-width: calc(100vw - 24px);
+  margin: 0 auto;
+  padding: 0.3rem 0.9rem !important;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.78);
+  color: #1f2937;
+  text-shadow: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+html.ol-wallpaper-active body.hope-ui-dark .footer {
+  background-color: rgba(18, 20, 26, 0.74);
+  color: #f3f4f6;
 }
 
 html.ol-wallpaper-active .footer a {
