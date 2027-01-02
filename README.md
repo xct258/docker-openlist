@@ -436,9 +436,16 @@ start_service() {
 
 ## 自定义壁纸加载版
 
-分支 `custom-wallpaper-v4.2.10` 提供从源码编译的自定义镜像：
+分支 `custom-wallpaper-v4.2.10` 提供从源码编译的自定义镜像（已合并到 `main`）：
 
-- 镜像：`xct258/openlist:wallpaper-v4.2.10-r5`（linux/amd64）
+- 镜像：`xct258/openlist:wallpaper-v4.2.10-r5`（linux/amd64），版本 `v4.2.10-wallpaper`
 - 基于 OpenList v4.2.10 + OpenList-Frontend v4.2.10 源码编译
-- 访问时等待壁纸服务 `https://random-image.xct258.top/` 加载完成后再挂载应用，并复用为页面背景
-- 详见 `custom/wallpaper/README.md`，构建见 `.github/workflows/build-wallpaper.yml`
+- 访问时先加载壁纸服务 `https://random-image.xct258.top/`，完整下载解码前不挂载应用；失败自动重试
+- 复用同一张图片 Blob 作为全局背景，支持 `?exclude=` 避免连续同图
+- 顶栏、面包屑、文件/README 卡片使用半透明毛玻璃
+- 页脚使用随明暗模式变化的高对比毛玻璃胶囊
+- 密码输入页隐藏右下角悬浮工具栏；登录/初始化页隐藏原有蓝色装饰层
+- 构建时引入官方 `i18n.tar.gz`，保留中文等多语言；修正默认语言匹配并迁移旧构建误写入的英文设置
+- 运行时移除 `update.sh`，compose 关闭 `UPDATE_ON_START` 与 `UPDATE_INTERVAL_DAYS`
+- 自定义前端覆盖文件位于 `custom/wallpaper/`，Dockerfile 为 `template/Dockerfile.wallpaper`，工作流为 `.github/workflows/build-wallpaper.yml`
+- 完整修改说明、重新构建与回滚步骤见 `custom/wallpaper/README.md`
