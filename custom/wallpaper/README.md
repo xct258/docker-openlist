@@ -14,6 +14,7 @@
   - 主题色 / 文字色写入 CSS 变量供加载页与页脚使用。
 - 顶栏、面包屑、文件卡片、README 卡片使用半透明毛玻璃，登录页装饰底色透出壁纸。
 - 密码输入页（NeedPassword）隐藏右下角悬浮工具栏按钮。
+- 隐藏登录/初始化页原有的蓝色装饰层（CornerTop/CornerBottom），只保留壁纸背景。
 
 ## 壁纸地址
 
@@ -27,7 +28,7 @@
 `Build Custom Wallpaper Image`，产物：
 
 ```text
-xct258/openlist:wallpaper-v4.2.10-r4
+xct258/openlist:wallpaper-v4.2.10-r5
 ```
 
 ## NAS 部署注意
