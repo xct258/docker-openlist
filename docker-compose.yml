@@ -9,7 +9,7 @@ services:
     environment:
       # 自定义壁纸加载版：禁止自动更新覆盖自定义二进制
       UPDATE_ON_START: 0
-      # 运行期每天 04:00 检查一次，发现新版本立即重启服务
+      # 运行期自动检查已关闭（0 = 关闭）
       UPDATE_INTERVAL_DAYS: 0
       # 数据目录（默认 /data/openlist，可覆盖）
       # OPENLIST_DATA: /data/openlist
