@@ -116,9 +116,9 @@ html.ol-wallpaper-active body.hope-ui-dark .readme-card {
   background-color: rgba(28, 30, 36, 0.78) !important;
 }
 
-/* 登录页原本的整屏纯色装饰层改为透明，露出壁纸 */
+/* 壁纸加载完成后隐藏登录/初始化页原有的蓝色装饰层与几何色块 */
 html.ol-wallpaper-active .login-bg {
-  background-color: transparent !important;
+  display: none !important;
 }
 
 /* 页脚使用随明暗模式变化的高对比毛玻璃胶囊，避免壁纸颜色导致文字看不清 */

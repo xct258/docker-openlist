@@ -438,7 +438,7 @@ start_service() {
 
 分支 `custom-wallpaper-v4.2.10` 提供从源码编译的自定义镜像：
 
-- 镜像：`xct258/openlist:wallpaper-v4.2.10-r4`（linux/amd64）
+- 镜像：`xct258/openlist:wallpaper-v4.2.10-r5`（linux/amd64）
 - 基于 OpenList v4.2.10 + OpenList-Frontend v4.2.10 源码编译
 - 访问时等待壁纸服务 `https://random-image.xct258.top/` 加载完成后再挂载应用，并复用为页面背景
 - 详见 `custom/wallpaper/README.md`，构建见 `.github/workflows/build-wallpaper.yml`
